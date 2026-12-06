@@ -1,0 +1,1529 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/37/ontologies/2026/11/bakery#"
+     xml:base="http://www.semanticweb.org/37/ontologies/2026/11/bakery"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#availableOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#availableOn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#eligibleFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#eligibleFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#availableOn"/>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#shiftOn"/>
+            </rdf:Description>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFilling -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFilling">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFlavour -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFlavour">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Flavour"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#preparedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#preparedBy">
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#shiftBuddyOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#shiftBuddyOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#eligibleFor"/>
+            <rdf:Description>
+                <owl:inverseOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#eligibleFor"/>
+            </rdf:Description>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#shiftOn -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#shiftOn">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasCalories -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasCalories">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#requiresSkilled -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#requiresSkilled">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#requiresUnskilled -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#requiresUnskilled">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#AllergenProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AllergenProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#AnimalBasedIngredients -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AnimalBasedIngredients">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OtherIngredients"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#BananaBread -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#BananaBread">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Croissant -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Croissant">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cupcake -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cupcake">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#DairyIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#DairyIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AnimalBasedIngredients"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MeatIngredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Flavour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Flavour"/>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Focaccia -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Focaccia">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Gluten -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Gluten">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#GlutenProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#GlutenProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#GlutenProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFilling"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#GlutenProduct"/>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:unionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Gluten"/>
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#GlutenProduct"/>
+                                        </owl:unionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AllergenProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#HighCalorieProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#HighCalorieProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasCalories"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Lactose -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Lactose">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LactoseProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#LactoseProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LactoseProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFilling"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LactoseProduct"/>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:unionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Lactose"/>
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LactoseProduct"/>
+                                        </owl:unionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AllergenProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#LowCalorieProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LowCalorieProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasCalories"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</xsd:maxExclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#MeatIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MeatIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AnimalBasedIngredients"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Muffin -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Muffin">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Nuts -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Nuts">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#NutsProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NutsProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFilling"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NutsProduct"/>
+                            </owl:Restriction>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                                <owl:someValuesFrom>
+                                    <owl:Class>
+                                        <owl:unionOf rdf:parseType="Collection">
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Nuts"/>
+                                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NutsProduct"/>
+                                        </owl:unionOf>
+                                    </owl:Class>
+                                </owl:someValuesFrom>
+                            </owl:Restriction>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AllergenProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#OtherIngredients -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OtherIngredients">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#PizzaSlice -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PizzaSlice">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product">
+        <rdfs:label>Product</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SaltyIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SaltyIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sandwich -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sandwich">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavoryFlavour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavoryFlavour">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Flavour"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavouryProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavouryProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFlavour"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavoryFlavour"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughBread -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughBread">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SpecialProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SpecialProduct">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ProductType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Flavour"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetIngredient -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetIngredient">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasFlavour"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Employee"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VeganProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VeganProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VegetarianProduct"/>
+                    <owl:Class>
+                        <owl:complementOf>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AnimalBasedIngredients"/>
+                            </owl:Restriction>
+                        </owl:complementOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VegetarianProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VegetarianProduct -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VegetarianProduct">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+                    <owl:Class>
+                        <owl:complementOf>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MeatIngredient"/>
+                            </owl:Restriction>
+                        </owl:complementOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Product"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Almond -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Almond">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Nuts"/>
+        <rdfs:label>Almond</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondCream -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondCream">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondMeal"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <rdfs:label xml:lang="en">Almond cream</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondCroissant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondCroissant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Croissant"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondCream"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</hasCalories>
+        <rdfs:label xml:lang="en">Almond croissant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondMeal -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#AlmondMeal">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Almond"/>
+        <rdfs:label xml:lang="en">Almond meal</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Banana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Banana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Banana</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Blueberry -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Blueberry">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Blueberry</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#BlueberryMuffin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#BlueberryMuffin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Muffin"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Blueberry"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</hasCalories>
+        <rdfs:label xml:lang="en">Blueberry Muffin</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#DairyIngredient"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <rdfs:label xml:lang="en">Butter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ButterCroissant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ButterCroissant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Croissant"/>
+        <rdf:type>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#hasIngredient"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:oneOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+                            <rdf:Description rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+                        </owl:oneOf>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdf:type>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">230</hasCalories>
+        <rdfs:label xml:lang="en">Butter croissant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CapreseSandwich -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CapreseSandwich">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sandwich"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">450</hasCalories>
+        <rdfs:label xml:lang="en">Caprese Sandwich</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Thursday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+        <rdfs:label xml:lang="en">Carl Nowrocky</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarrotCake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarrotCake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</hasCalories>
+        <rdfs:label>Carrot Cake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CheeseFlavour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CheeseFlavour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SavoryFlavour"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChipMuffin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChipMuffin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Muffin"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChips"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">410</hasCalories>
+        <rdfs:label xml:lang="en">Chocolate chip muffin</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChips -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChips">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetIngredient"/>
+        <rdfs:label xml:lang="en">Chocolate chips</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateCroissant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateCroissant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Croissant"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateGanache"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChips"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</hasCalories>
+        <rdfs:label xml:lang="en">Chocolate croissant</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateCupcake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateCupcake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cupcake"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateGanache"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CocoaPowder"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">320</hasCalories>
+        <rdfs:label xml:lang="en">Chocolate cupcake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour"/>
+        <rdfs:label xml:lang="en">Chocolate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateGanache -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateGanache">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateChips"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <rdfs:label xml:lang="en">Chocolate ganache</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateLayerCake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateLayerCake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateGanache"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ChocolateFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CocoaPowder"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">400</hasCalories>
+        <rdfs:label xml:lang="en">Chocolate layer cake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ClassicBananaBread -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ClassicBananaBread">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#BananaBread"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Banana"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</hasCalories>
+        <rdfs:label xml:lang="en">Classic banana bread</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CocoaPowder -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CocoaPowder">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Cocoa powder</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#CountrySourdough -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CountrySourdough">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughBread"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughStarter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">120</hasCalories>
+        <rdfs:label xml:lang="en">Country sourdough bread</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cream -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cream">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <rdfs:label>Cream</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Egg</rdfs:label>
+        <rdfs:label xml:lang="pl">Egg</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+        <rdfs:label>Friday</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#FridayShift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#FridayShift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <shiftOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <requiresSkilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</requiresSkilled>
+        <requiresUnskilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</requiresUnskilled>
+        <rdfs:label>Friday Shift</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#HomerSimpson -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#HomerSimpson">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Thursday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+        <rdfs:label xml:lang="en">Homer Simpson</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonDrizzleCake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonDrizzleCake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonIngredient"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</hasCalories>
+        <rdfs:label xml:lang="en">Lemon drizzle cake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonFlavour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonFlavour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour"/>
+        <rdfs:label xml:lang="en">Lemon flavour</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonIngredient -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#LemonIngredient">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="pl">Cytryna (składnik)</rdfs:label>
+        <rdfs:label xml:lang="en">Lemon (ingredient)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#MargheritaSlice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MargheritaSlice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PizzaSlice"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CheeseFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Mozzarella"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OliveOil"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tomato"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">270</hasCalories>
+        <rdfs:label xml:lang="en">Margherita pizza slice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#DairyIngredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Lactose"/>
+        <rdfs:label xml:lang="en">Cow Milk</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+        <rdfs:label>Monday</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#MondayShift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MondayShift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <shiftOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <requiresSkilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</requiresSkilled>
+        <requiresUnskilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</requiresUnskilled>
+        <rdfs:label>Monday Shift</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Mozzarella -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Mozzarella">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Mozzarella</rdfs:label>
+        <rdfs:label xml:lang="pl">Mozzarella</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+        <rdfs:label xml:lang="en">Patrick Bateman</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#OatMilk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OatMilk">
+        <rdfs:label>Oat Milk</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#OliveOil -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OliveOil">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Olive oil</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Pepperoni -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Pepperoni">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MeatIngredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SaltyIngredient"/>
+        <rdfs:label xml:lang="en">Pepperoni</rdfs:label>
+        <rdfs:label xml:lang="pl">Pepperoni</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#PepperoniSlice -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PepperoniSlice">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PizzaSlice"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Mozzarella"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Pepperoni"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tomato"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">320</hasCalories>
+        <rdfs:label xml:lang="en">Pepperoni pizza slice</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Rosemary -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Rosemary">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Rosemary</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#RosemaryFocaccia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#RosemaryFocaccia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Focaccia"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OliveOil"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Rosemary"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">250</hasCalories>
+        <rdfs:label xml:lang="en">Rosemary focaccia</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OtherIngredients"/>
+        <rdfs:label xml:lang="en">Salt</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SamwiseGamgee -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SamwiseGamgee">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SkilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday"/>
+        <rdfs:label xml:lang="en">Samwise Gamgee</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughStarter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughStarter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Sourdough starter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#StewieGriffin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#StewieGriffin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Friday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+        <rdfs:label xml:lang="en">Stewie Griffin</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Sugar</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Thursday -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Thursday">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#ThursdayShift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#ThursdayShift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <shiftOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Thursday"/>
+        <requiresSkilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</requiresSkilled>
+        <requiresUnskilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</requiresUnskilled>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tomato -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tomato">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients"/>
+        <rdfs:label xml:lang="en">Tomato</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#TomatoFocaccia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#TomatoFocaccia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Focaccia"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#OliveOil"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tomato"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">270</hasCalories>
+        <rdfs:label xml:lang="en">Tomato focaccia</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#TuesdayShift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#TuesdayShift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <shiftOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday"/>
+        <requiresSkilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</requiresSkilled>
+        <requiresUnskilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</requiresUnskilled>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#TylerDurden -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#TylerDurden">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#UnskilledEmployee"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Monday"/>
+        <availableOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Tuesday"/>
+        <rdfs:label>Tyler Durden</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCelebrationCake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCelebrationCake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cake"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCustard"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaExtract"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</hasCalories>
+        <rdfs:label xml:lang="en">Vanilla celebration cake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCupcake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCupcake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Cupcake"/>
+        <hasFilling rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCustard"/>
+        <hasFlavour rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaFlavour"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Butter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaExtract"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#CarlNowrocky"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">280</hasCalories>
+        <rdfs:label xml:lang="en">Vanilla cupcake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCustard -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaCustard">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Filling"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Milk"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaExtract"/>
+        <rdfs:label xml:lang="en">Vanilla custard</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaExtract -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaExtract">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Vanilla extract</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaFlavour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#VanillaFlavour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SweetFlavour"/>
+        <rdfs:label xml:lang="en">Vanilla</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Walnut -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Walnut">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Nuts"/>
+        <rdfs:label xml:lang="en">Walnut</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WalnutBananaBread -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WalnutBananaBread">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#BananaBread"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Banana"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Egg"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Sugar"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Walnut"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#MayaLopez"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">350</hasCalories>
+        <rdfs:label xml:lang="en">Walnut banana bread</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Weekday"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WednesdayShift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WednesdayShift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Shift"/>
+        <shiftOn rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Wednesday"/>
+        <requiresSkilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</requiresSkilled>
+        <requiresUnskilled rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</requiresUnskilled>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Gluten"/>
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients"/>
+        <rdfs:label xml:lang="en">Wheat flour</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlourDough -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlourDough">
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlour"/>
+        <rdfs:label>Wheat Flour Dough</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WholeWheatFlour -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WholeWheatFlour">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Ingredient"/>
+        <rdfs:label xml:lang="en">Whole wheat flour</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#WholeWheatSourdough -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WholeWheatSourdough">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughBread"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Salt"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#SourdoughStarter"/>
+        <hasIngredient rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#WheatFlourDough"/>
+        <preparedBy rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#NoahReed"/>
+        <hasCalories rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">110</hasCalories>
+        <rdfs:label xml:lang="en">Whole wheat sourdough bread</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/37/ontologies/2026/11/bakery#Yeast">
+        <rdf:type rdf:resource="http://www.semanticweb.org/37/ontologies/2026/11/bakery#PlantBasedIngredients"/>
+        <rdfs:label xml:lang="en">Yeast</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
